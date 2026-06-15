@@ -1,0 +1,172 @@
+/* ========= Design Tokens ========= */
+:root {
+  /* Farben */
+  --color-teal: #0EA5A6;
+  --color-teal-button: #0EA5A6; /* Primary (Buttons) */
+  --color-gray: #292929; /* Fokus-Outline (Sekundär) */
+  --color-data-blue: #008989; /* Linienfarbe in Charts */
+
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F8FAFC;
+  --color-text: #0F172A;
+  --color-text-muted: #475569;
+  --color-border: #E2E8F0;
+
+  --axis-stroke: #CBD5E1;
+  --axis-text: #475569;
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.10);
+
+  /* Typo */
+  --font-sans: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+  --fs-h1: 32px; --lh-h1: 40px; --fw-h: 600;
+  --fs-h2: 24px; --lh-h2: 32px;
+  --fs-h3: 20px; --lh-h3: 28px;
+  --fs-body: 16px; --lh-body: 24px; --fw-body: 400;
+  --fs-sm: 14px; --lh-sm: 20px; --fw-ui: 500;
+
+  /* Layout Rhythmus */
+  --container-max: 1200px;
+  --pad-mobile: 24px;
+  --pad-desktop: 40px;
+
+  /* Transition */
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --dur-fast: 150ms;
+  --dur-med: 200ms;
+}
+
+/* ========= Basis ========= */
+html, body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background: var(--color-surface-alt);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 { font-weight: var(--fw-h); letter-spacing: -0.01em; margin: 0; }
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+
+p { 
+  margin: 0; 
+  text-align: justify;
+}
+small { font-size: var(--fs-sm); line-height: var(--lh-sm); color: var(--color-text-muted); }
+
+/* Container */
+.page-container, .app-container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--pad-mobile);
+}
+@media (min-width: 1024px) {
+  .page-container, .app-container { padding-inline: var(--pad-desktop); }
+}
+
+/* ========= Chart Wrapper ========= */
+.chart-wrapper {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+}
+@media (min-width: 640px) {
+  .chart-wrapper { padding: 24px; }
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.chart-header h3 { color: var(--color-text); }
+.chart-container {
+  width: 100%;
+  min-height: 280px;
+  position: relative;
+}
+
+/* ========= Buttons und Controls ========= */
+.controls { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 8px; 
+  margin-left: auto;
+  margin-bottom: 20px; 
+}
+
+.control-button,
+.chart-button {
+  appearance: none;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-ui);
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+  cursor: pointer;
+}
+
+.line-chart-button,
+.chart-button.primary {
+  background: var(--color-teal-button);
+  border-color: var(--color-teal-button);
+  color: #fff;
+}
+
+.line-chart-button:disabled,
+.chart-button.primary:disabled { cursor: not-allowed; }
+
+.control-button:focus-visible,
+.chart-button:focus-visible {
+  outline: 2px solid var(--color-gray);
+  outline-offset: 2px;
+}
+
+/* States */
+.control-button:hover { background: #0ea6a67e; }
+.control-button:active { transform: translateY(1px); }
+.control-button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ========= Tooltips ========= */
+.chart-tooltip,
+.map-tooltip {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-text);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity var(--dur-med) var(--ease), transform var(--dur-med) var(--ease);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========= Animation ========= */
+.state, .line-path, .data-point, .control-button, .chart-button {
+  transition: all var(--dur-fast) var(--ease);
+}
+
+/* ========= Utilities ========= */
+.spacer { flex: 1 1 auto; }
+
+/* sanftes Crossfade beim Datenwechsel */
+.chart-container.is-loading { opacity: .5; transition: opacity var(--dur-med) var(--ease); }

@@ -1,0 +1,19 @@
+{
+  // https://nuxt.com/docs/guide/concepts/typescript
+  "extends": "./.nuxt/tsconfig.json",
+  /*
+  "compilerOptions": {
+    "types": ["./.nuxt/types/vue-shim.d.ts"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "types/**ZZZ/*.d.ts",
+    "**ZZZ/*.ts",
+    "**ZZZ/*.vue"
+  ]
+    ZZZ ENTFERNEN
+  */
+}

@@ -1,0 +1,62 @@
+/* ========= D3 Axen & Elemente ========= */
+
+/* Achsenlinien & Ticks */
+.x-axis path, .y-axis path,
+.x-axis line, .y-axis line {
+  stroke: var(--axis-stroke);
+}
+.x-axis text, .y-axis text {
+  fill: var(--axis-text);
+  font-size: 12px;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* horizontale Gridlines */
+.grid .tick line {
+  stroke: var(--axis-stroke);
+  stroke-opacity: 0.5;
+}
+.grid path { stroke: none; }
+
+/* Line-Chart */
+.line-path {
+  fill: none;
+  stroke: var(--color-data-blue);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 0 rgba(255,255,255,0));
+}
+.line-path:hover {
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.9));
+}
+
+.data-point {
+  r: 4;
+  cursor: pointer;
+  transition: r var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease);
+  fill: var(--color-data-blue);
+}
+.data-point:hover {
+  r: 6;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.9));
+}
+
+/* Map-Chart */
+.state {
+  stroke: #fff;
+}
+.state:hover {
+  stroke: #334155;
+  z-index: 99999999;
+}
+
+/* Text Labels */
+.label-text,
+.data-label,
+.bar-label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--color-text);
+  pointer-events: none;
+}
